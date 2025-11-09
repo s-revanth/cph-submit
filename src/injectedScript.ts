@@ -10,11 +10,11 @@ if (typeof browser !== 'undefined') {
 
 log('cph-submit script injected');
 
-const isContestProblem = (problemUrl: string) => {
+export const isContestProblem = (problemUrl: string) => {
     return problemUrl.indexOf('contest') != -1;
 };
 
-const handleData = (data: ContentScriptData) => {
+export const handleData = (data: ContentScriptData) => {
     log('Handling submit message');
     const languageEl = document.getElementsByName(
         'programTypeId',
@@ -38,7 +38,7 @@ const handleData = (data: ContentScriptData) => {
         )[0] as HTMLSelectElement;
 
         // Dont use problemName from data as it includes the contest number.
-        const problemName = data.url.split('/problem/')[1];
+        const problemName = data.url.split('/problem/')[1].split('/')[0];
         problemIndexEl.value = problemName;
     }
 
